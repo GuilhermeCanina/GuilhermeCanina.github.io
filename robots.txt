@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+
+Host: guinino.dev.br
 Sitemap: https://guinino.dev.br/sitemap.xml
