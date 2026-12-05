@@ -11,6 +11,7 @@
   --texto: #c3c8cf;
   --fraco: #8e96a0;
   --vermelho: #d0393f;
+  --vermelho-texto: #e5585d; /* mais claro, pra texto pequeno ter contraste no fundo escuro */
   --mono: 'Courier New', Courier, monospace;
   --largura: 1080px;
 }
@@ -105,7 +106,7 @@ a { color: inherit; }
   margin-top: 14px;
   font-family: var(--mono);
   font-weight: bold;
-  color: var(--vermelho);
+  color: var(--vermelho-texto);
 }
 
 .capa__chamada { margin: 18px 0 30px; max-width: 44ch; color: var(--texto); }
@@ -127,9 +128,9 @@ a { color: inherit; }
   color: var(--fraco);
 }
 
-.secao h2 span { margin-right: 10px; color: var(--vermelho); }
+.secao h2 span { margin-right: 10px; color: var(--vermelho-texto); }
 
-.rotulo { font-size: 11px; color: var(--vermelho); }
+.rotulo { font-size: 11px; color: var(--vermelho-texto); }
 
 .selo {
   margin-left: 8px;
@@ -275,7 +276,7 @@ a { color: inherit; }
   font-size: 13px;
 }
 
-.stack dt { font-family: var(--mono); color: var(--vermelho); }
+.stack dt { font-family: var(--mono); color: var(--vermelho-texto); }
 .stack dd { color: var(--texto); }
 
 /* contato */
