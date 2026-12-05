@@ -20,7 +20,7 @@ export const chamada =
 // Cada item da lista vira um parágrafo do sobre.txt.
 export const sobre = [
   'Sou desenvolvedor de software em formação, com foco em desenvolvimento web Full Stack. Minha formação inclui o curso técnico em Desenvolvimento de Sistemas pelo SENAI, onde tive contato com lógica de programação, desenvolvimento de aplicações e bancos de dados.',
-  'Nos meus projetos pessoais e acadêmicos, trabalho principalmente com JavaScript, TypeScript, React, Node.js e Python. No front-end, desenvolvo interfaces utilizando React. No back-end, trabalho com Node.js e Express, incluindo a criação de APIs REST e integração com bancos de dados. Profissionalmente, na Build Solution, desenvolvi endpoints de API em C# e telas de um app mobile publicado na Google Play.',
+  'Nos meus projetos pessoais e acadêmicos, trabalho principalmente com JavaScript, TypeScript, React, Node.js e Python. No front-end, desenvolvo interfaces utilizando React. No back-end, trabalho com Node.js e Express, incluindo a criação de APIs REST e integração com bancos de dados. Profissionalmente, na Build Solutions, desenvolvi endpoints de API em C# e telas de um app mobile publicado na Google Play.',
   'Também tenho contato com PostgreSQL, MySQL, Prisma ORM, Git e GitHub. Gosto de desenvolver projetos próprios porque é uma oportunidade de aplicar conceitos de programação, testar tecnologias e entender melhor cada etapa do desenvolvimento de software.',
   'Atualmente, meu foco é aprofundar meus conhecimentos em desenvolvimento Full Stack e buscar oportunidades como Desenvolvedor de Software Júnior ou Estagiário em Desenvolvimento.',
 ];
@@ -84,7 +84,7 @@ export const projetos: Projeto[] = [
     slug: 'forca-de-vendas',
     arquivo: 'forca-de-vendas.app',
     titulo: 'Aplicativo de força de vendas',
-    tipo: 'Profissional · Build Solution',
+    tipo: 'Profissional · Build Solutions',
     status: 'publicado na Google Play',
     descricao:
       'App mobile usado por equipes de vendas no dia a dia. Trabalhei nas duas pontas: nas telas do aplicativo e na API em C# que o abastece, do desenvolvimento até a publicação na loja.',
@@ -149,7 +149,7 @@ export const projetos: Projeto[] = [
 export const trabalho = [
   {
     cargo: 'Desenvolvedor Full Stack',
-    empresa: 'Build Solution',
+    empresa: 'Build Solutions',
     periodo: 'mar. 2026 – set. 2026',
     pontos: [
       'Telas e funcionalidades de um aplicativo mobile de força de vendas.',
