@@ -1,11 +1,11 @@
 # Gera o site em Astro (pasta novo-site/) e publica no GitHub Pages
-# a cada push na main. Também dá pra rodar à mão pela aba Actions.
+# a cada push na master. Também dá pra rodar à mão pela aba Actions.
 
 name: Publicar site
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
