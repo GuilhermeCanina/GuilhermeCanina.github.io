@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protótipo · topo estilo Lain</title>
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            color-scheme: dark;
+            --ink: #0c0c0b;
+            --ink-2: #161614;
+            --bone: #e9e4d8;
+            --ash: #8f897d;
+            --line: rgba(233, 228, 216, 0.14);
+            --red: #d42a30;
+            --red-deep: #6e1014;
+            --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+            --serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+        }
+
+        html { background: var(--ink); }
+
+        body {
+            min-height: 100vh;
+            background: var(--ink);
+            color: var(--bone);
+            font-family: var(--mono);
+            font-size: 15px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { color: inherit; }
+
+        ::selection { background: var(--red); color: var(--bone); }
+
+        :focus-visible { outline: 1px dashed var(--red); outline-offset: 4px; }
+
+        /* ---------- Textura de tela: scanlines + ruído ---------- */
+
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        body::before {
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0) 0,
+                rgba(0, 0, 0, 0) 2px,
+                rgba(0, 0, 0, 0.22) 3px
+            );
+        }
+
+        body::after {
+            inset: -50%;
+            opacity: 0.07;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            animation: grain 0.6s steps(3) infinite;
+        }
+
+        @keyframes grain {
+            0% { transform: translate(0, 0); }
+            33% { transform: translate(-3%, 2%); }
+            66% { transform: translate(2%, -3%); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* ---------- Barra superior ---------- */
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 2rem;
+            padding: 0.85rem clamp(1.25rem, 4vw, 3rem);
+            border-bottom: 1px solid var(--line);
+            background: rgba(12, 12, 11, 0.86);
+            backdrop-filter: blur(6px);
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            text-transform: lowercase;
+        }
+
+        .bar__id { color: var(--ash); }
+        .bar__id b { color: var(--bone); font-weight: 500; }
+
+        .bar nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 1.75rem;
+        }
+
+        .bar nav a {
+            text-decoration: none;
+            color: var(--ash);
+            transition: color 0.15s;
+        }
+
+        .bar nav a span { color: var(--red); margin-right: 0.35em; }
+
+        .bar nav a:hover,
+        .bar nav a[aria-current] { color: var(--bone); }
+
+        .bar__clock {
+            color: var(--ash);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .bar__clock b { color: var(--bone); font-weight: 500; }
+
+        /* ---------- Topo ---------- */
+
+        .hero {
+            position: relative;
+            min-height: calc(100vh - 52px);
+            display: flex;
+            flex-direction: column;
+            isolation: isolate;
+        }
+
+        .wires {
+            position: absolute;
+            inset: 0 0 auto 0;
+            width: 100%;
+            height: 420px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .wires path {
+            fill: none;
+            stroke: var(--bone);
+            stroke-opacity: 0.22;
+            stroke-width: 1.1;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .wires .sway {
+            transform-origin: 1380px 60px;
+            animation: sway 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes sway {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(0.35deg); }
+        }
+
+        /* As sombras manchadas de vermelho da série */
+        .hero::before {
+            content: '';
+            position: absolute;
+            left: -6%;
+            bottom: 4%;
+            width: 46vw;
+            height: 46vw;
+            max-width: 680px;
+            max-height: 680px;
+            z-index: -1;
+            background: radial-gradient(circle, var(--red) 0 2.4px, transparent 3px) 0 0 / 13px 13px;
+            opacity: 0.4;
+            -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 100%);
+                    mask: radial-gradient(closest-side, #000 20%, transparent 100%);
+        }
+
+        .hero__grid {
+            flex: 1;
+            width: min(100%, 1240px);
+            margin: 0 auto;
+            padding: clamp(3rem, 9vh, 6.5rem) clamp(1.25rem, 4vw, 3rem) 3rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: clamp(2rem, 5vw, 5rem);
+            align-items: center;
+        }
+
+        .layer {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            color: var(--ash);
+            margin-bottom: 1.6rem;
+        }
+
+        .layer b { color: var(--red); font-weight: 500; }
+
+        .layer::after {
+            content: '';
+            flex: 0 0 72px;
+            height: 1px;
+            background: var(--line);
+        }
+
+        h1 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(3.6rem, 9vw, 8.4rem);
+            line-height: 0.86;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.8rem;
+        }
+
+        h1 em {
+            display: block;
+            padding-left: 0.6em;
+            color: var(--bone);
+            font-style: italic;
+        }
+
+        h1:hover span {
+            animation: glitch 0.32s steps(2) 2;
+        }
+
+        h1 span { display: inline-block; }
+
+        @keyframes glitch {
+            0% { text-shadow: 3px 0 var(--red), -3px 0 #5fd3d0; transform: translateX(0); }
+            50% { text-shadow: -2px 0 var(--red), 2px 0 #5fd3d0; transform: translateX(2px) skewX(-4deg); }
+            100% { text-shadow: none; transform: none; }
+        }
+
+        .role {
+            font-size: 0.92rem;
+            color: var(--bone);
+            margin-bottom: 1rem;
+        }
+
+        .role span { color: var(--red); }
+
+        .lead {
+            max-width: 52ch;
+            color: var(--ash);
+            margin-bottom: 2rem;
+        }
+
+        /* Log de conexão */
+        .boot {
+            list-style: none;
+            font-size: 0.82rem;
+            line-height: 1.85;
+            padding: 1rem 1.1rem;
+            margin-bottom: 2.2rem;
+            border-left: 2px solid var(--red);
+            background: linear-gradient(90deg, rgba(212, 42, 48, 0.07), transparent 70%);
+            min-height: calc(4 * 1.85em + 2rem);
+        }
+
+        .boot li { white-space: pre-wrap; }
+        .boot .k { color: var(--ash); }
+        .boot .ok { color: var(--bone); }
+        .boot .dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 0.45em;
+            border-radius: 50%;
+            background: var(--red);
+            box-shadow: 0 0 8px var(--red);
+            animation: blink 1.6s steps(2) infinite;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 0.6em;
+            height: 1.05em;
+            vertical-align: -0.15em;
+            background: var(--bone);
+            animation: blink 1s steps(2) infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
+            align-items: center;
+            font-size: 0.86rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            gap: 0.5em;
+            padding: 0.7rem 1.1rem;
+            border: 1px solid var(--bone);
+            text-decoration: none;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .btn--main { background: var(--bone); color: var(--ink); }
+        .btn--main:hover { background: var(--red); border-color: var(--red); color: var(--bone); }
+        .btn:not(.btn--main):hover { background: var(--bone); color: var(--ink); }
+
+        .link {
+            text-decoration: none;
+            color: var(--ash);
+            border-bottom: 1px solid transparent;
+        }
+
+        .link:hover { color: var(--bone); border-color: var(--red); }
+
+        /* ---------- Janela da Lain ---------- */
+
+        .window {
+            position: relative;
+            border: 1px solid rgba(233, 228, 216, 0.35);
+            background: var(--ink-2);
+            box-shadow: 14px 14px 0 rgba(212, 42, 48, 0.18);
+            transform: rotate(0.6deg);
+        }
+
+        .window__bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.45rem 0.7rem;
+            border-bottom: 1px solid rgba(233, 228, 216, 0.35);
+            font-size: 0.72rem;
+            color: var(--ash);
+        }
+
+        .window__bar b { color: var(--bone); font-weight: 500; }
+
+        .window__ctrl { letter-spacing: 0.5em; }
+
+        .window__screen {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 507 / 357;
+        }
+
+        .window__screen img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: url(#wired) contrast(1.08);
+            animation: flicker 7s infinite;
+        }
+
+        .window[data-filter="original"] .window__screen img { filter: none; }
+
+        .window__screen::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 0, rgba(233, 228, 216, 0.06) 50%, transparent 100%) 0 0 / 100% 7px,
+                        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+            pointer-events: none;
+        }
+
+        @keyframes flicker {
+            0%, 92%, 100% { opacity: 1; transform: none; }
+            93% { opacity: 0.82; transform: translateX(-2px); }
+            94% { opacity: 1; transform: translateX(1px); }
+            95% { opacity: 0.9; }
+        }
+
+        .window__foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.55rem 0.7rem;
+            border-top: 1px solid rgba(233, 228, 216, 0.35);
+            font-size: 0.72rem;
+            color: var(--ash);
+        }
+
+        .window__foot button {
+            font: inherit;
+            color: var(--bone);
+            background: none;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .window__foot button:hover { color: var(--red); }
+
+        .caption {
+            margin-top: 1.4rem;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.35rem;
+            color: var(--ash);
+            text-align: right;
+        }
+
+        /* ---------- Faixa inferior ---------- */
+
+        .ticker {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            overflow: hidden;
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
+            color: var(--ash);
+            white-space: nowrap;
+        }
+
+        .ticker__track {
+            display: inline-block;
+            padding: 0.7rem 0;
+            animation: ticker 38s linear infinite;
+        }
+
+        .ticker__track span { color: var(--red); }
+
+        @keyframes ticker {
+            to { transform: translateX(-50%); }
+        }
+
+        /* Só para o protótipo: prévia de como a próxima seção começaria */
+        .next {
+            width: min(100%, 1240px);
+            margin: 0 auto;
+            padding: 5rem clamp(1.25rem, 4vw, 3rem) 8rem;
+        }
+
+        .next h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2.6rem, 5vw, 4rem);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .next p { color: var(--ash); max-width: 60ch; }
+
+        /* ---------- Responsivo ---------- */
+
+        @media (max-width: 920px) {
+            .bar { grid-template-columns: 1fr auto; }
+            .bar nav { display: none; }
+            .hero__grid { grid-template-columns: 1fr; }
+            .hero__art { max-width: 520px; }
+            .caption { text-align: left; }
+        }
+
+        @media (max-width: 520px) {
+            .bar__clock span { display: none; }
+            h1 em { padding-left: 0.35em; }
+            .wires { opacity: 0.45; }
+            .window { transform: none; box-shadow: 8px 8px 0 rgba(212, 42, 48, 0.18); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Filtro duotone: preto → vermelho → osso -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="wired" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0.3 0.6 0.1 0 0  0.3 0.6 0.1 0 0  0.3 0.6 0.1 0 0  0 0 0 1 0"/>
+            <feComponentTransfer>
+                <feFuncR type="table" tableValues="0.03 0.42 0.83 0.93"/>
+                <feFuncG type="table" tableValues="0.03 0.05 0.16 0.89"/>
+                <feFuncB type="table" tableValues="0.03 0.06 0.19 0.84"/>
+            </feComponentTransfer>
+        </filter>
+    </svg>
+
+    <header class="bar">
+        <p class="bar__id"><b>guinino</b>.dev.br</p>
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a href="#" aria-current="page"><span>00</span>início</a></li>
+                <li><a href="#next"><span>01</span>projetos</a></li>
+                <li><a href="#next"><span>02</span>experiência</a></li>
+                <li><a href="#next"><span>03</span>sobre</a></li>
+                <li><a href="#next"><span>04</span>contato</a></li>
+            </ul>
+        </nav>
+        <p class="bar__clock"><span>present time </span><b id="clock">--:--:--</b></p>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <svg class="wires" viewBox="0 0 1440 420" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+                <g class="sway">
+                    <path d="M-40 18 Q 640 190 1318 58"/>
+                    <path d="M-40 52 Q 660 230 1318 72"/>
+                    <path d="M-40 96 Q 620 260 1340 112"/>
+                    <path d="M-40 128 Q 700 300 1340 124"/>
+                    <path d="M1442 58 Q 1470 70 1500 66"/>
+                    <path d="M1442 112 Q 1470 126 1500 122"/>
+                </g>
+                <!-- poste -->
+                <g fill="#1d1c1a" stroke="rgba(233,228,216,0.28)" stroke-width="1">
+                    <rect x="1374" y="-10" width="12" height="440"/>
+                    <rect x="1300" y="56" width="160" height="6"/>
+                    <rect x="1322" y="110" width="116" height="5"/>
+                    <rect x="1314" y="44" width="6" height="14"/>
+                    <rect x="1436" y="44" width="6" height="14"/>
+                    <rect x="1336" y="99" width="5" height="12"/>
+                    <rect x="1420" y="99" width="5" height="12"/>
+                    <rect x="1392" y="150" width="22" height="34"/>
+                </g>
+            </svg>
+
+            <div class="hero__grid">
+                <div class="hero__text">
+                    <p class="layer"><b>layer:00</b> início</p>
+
+                    <h1 id="hero-title"><span>Guilherme</span> <em><span>Canina</span></em></h1>
+
+                    <p class="role">desenvolvedor full stack <span>//</span> c# &amp; react</p>
+
+                    <p class="lead">Desenvolvo aplicações web e mobile, do banco de dados à interface. Meu último projeto profissional foi um app de força de vendas, hoje publicado na Google Play.</p>
+
+                    <ul class="boot" id="boot" aria-label="Status">
+                        <li><span class="k">&gt; conectando à wired...</span> <span class="ok">ok</span></li>
+                        <li><span class="k">&gt; nó:</span> <span class="ok">amparo-sp</span></li>
+                        <li><span class="k">&gt; stack:</span> <span class="ok">c# · react · typescript · node.js · sql</span></li>
+                        <li><span class="k">&gt; status:</span> <span class="ok"><i class="dot" aria-hidden="true"></i>aberto a oportunidades</span></li>
+                    </ul>
+
+                    <div class="actions">
+                        <a class="btn btn--main" href="#next">ver projetos <span aria-hidden="true">↓</span></a>
+                        <a class="btn" href="../docs/curriculo-guilherme-canina.pdf" download>currículo.pdf <span aria-hidden="true">↓</span></a>
+                        <a class="link" href="https://github.com/GuilhermeCanina" target="_blank" rel="noopener noreferrer">github ↗</a>
+                    </div>
+                </div>
+
+                <div class="hero__art">
+                    <figure class="window" id="window" data-filter="wired">
+                        <div class="window__bar" aria-hidden="true">
+                            <span><b>■ navi</b> — lain.webp</span>
+                            <span class="window__ctrl">_□×</span>
+                        </div>
+                        <div class="window__screen">
+                            <picture>
+                                <source srcset="../img/lain-still.webp" media="(prefers-reduced-motion: reduce)">
+                                <img src="../img/lain-animated.webp" alt="" width="507" height="357">
+                            </picture>
+                        </div>
+                        <figcaption class="window__foot">
+                            <span>nós conectados: ∞</span>
+                            <button type="button" id="filter-toggle">[ filtro: wired ]</button>
+                        </figcaption>
+                    </figure>
+                    <p class="caption">present day, present time.</p>
+                </div>
+            </div>
+
+            <div class="ticker" aria-hidden="true">
+                <div class="ticker__track">
+                    <span>///</span> layer:01 projetos — app de força de vendas · synaplearn · manga reader · lanchonete delivery &nbsp;<span>///</span> layer:02 experiência — build solution · filo s/a &nbsp;<span>///</span> layer:03 sobre — ciência da computação · unifaj &nbsp;
+                    <span>///</span> layer:01 projetos — app de força de vendas · synaplearn · manga reader · lanchonete delivery &nbsp;<span>///</span> layer:02 experiência — build solution · filo s/a &nbsp;<span>///</span> layer:03 sobre — ciência da computação · unifaj &nbsp;
+                </div>
+            </div>
+        </section>
+
+        <section class="next" id="next">
+            <p class="layer"><b>layer:01</b> projetos</p>
+            <h2>O que eu já coloquei no ar.</h2>
+            <p>(Protótipo: só o topo foi redesenhado. Daqui pra baixo entraria o resto do site no mesmo estilo.)</p>
+        </section>
+    </main>
+
+    <script>
+        // Relógio "present time"
+        const clock = document.getElementById('clock');
+        const tick = () => {
+            clock.textContent = new Date().toLocaleTimeString('pt-BR', { hour12: false });
+        };
+        tick();
+        setInterval(tick, 1000);
+
+        // Alternar filtro da imagem
+        const win = document.getElementById('window');
+        const toggle = document.getElementById('filter-toggle');
+        toggle.addEventListener('click', () => {
+            const next = win.dataset.filter === 'wired' ? 'original' : 'wired';
+            win.dataset.filter = next;
+            toggle.textContent = `[ filtro: ${next} ]`;
+        });
+
+        // Log de conexão digitado linha a linha
+        const boot = document.getElementById('boot');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce) {
+            const lines = [...boot.children].map((li) => li.innerHTML);
+            boot.innerHTML = '';
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+
+            const typeLine = (i) => {
+                if (i >= lines.length) {
+                    boot.lastElementChild.appendChild(cursor);
+                    return;
+                }
+                const li = document.createElement('li');
+                boot.appendChild(li);
+                const tmp = document.createElement('div');
+                tmp.innerHTML = lines[i];
+                const full = tmp.textContent;
+                let n = 0;
+                li.appendChild(cursor);
+                const step = () => {
+                    n += 1;
+                    li.textContent = full.slice(0, n);
+                    li.appendChild(cursor);
+                    if (n < full.length) {
+                        setTimeout(step, 18 + Math.random() * 30);
+                    } else {
+                        li.innerHTML = lines[i];
+                        setTimeout(() => typeLine(i + 1), 260);
+                    }
+                };
+                setTimeout(step, 120);
+            };
+            setTimeout(() => typeLine(0), 500);
+        }
+    </script>
+</body>
+</html>
