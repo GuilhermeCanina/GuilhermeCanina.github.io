@@ -1,0 +1,42 @@
+---
+type Props = {
+  titulo: string;
+  caminho?: string;
+  classe?: string;
+  dados?: object;
+};
+
+const { titulo, caminho = '/', classe, dados } = Astro.props;
+const site = 'https://guinino.dev.br';
+const descricao =
+  'Guilherme Canina, desenvolvedor full stack em Amparo - SP. Aplicações web e mobile com React, TypeScript, Node.js, C# e SQL, incluindo um app de força de vendas publicado na Google Play.';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#8b9498" />
+    <link rel="canonical" href={`${site}${caminho}`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Guilherme Canina" />
+    <meta property="og:title" content="Guilherme Canina | Desenvolvedor Full Stack" />
+    <meta property="og:description" content="Aplicações web e mobile com React, TypeScript, Node.js, C# e SQL. Projetos, credenciais, experiência e contato." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`${site}${caminho}`} />
+    <meta property="og:image" content={`${site}/img/og-image.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Guilherme Canina, desenvolvedor full stack, ao lado de um monitor antigo" />
+    <meta name="twitter:image" content={`${site}/img/og-image.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {dados && <script type="application/ld+json" set:html={JSON.stringify(dados)} />}
+  </head>
+  <body class={classe}>
+    <slot />
+  </body>
+</html>

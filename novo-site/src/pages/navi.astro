@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Desktop from '../components/Desktop';
+import '../styles/navi.css';
+---
+
+<Base titulo="navi · Guilherme Canina" caminho="/navi/" classe="modo-navi">
+  <h1 class="so-leitor">navi: o portfólio de Guilherme Canina como um sistema operacional</h1>
+  <main>
+    <Desktop client:load />
+  </main>
+</Base>
