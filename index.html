@@ -150,7 +150,9 @@
 
             <div class="projects-grid">
                 <article class="project-card">
-                    <img class="project-thumb" src="img/projetos/synaplearn.webp" alt="Página inicial do SynapLearn com o título Organize seus estudos com facilidade" width="800" height="400" loading="lazy" decoding="async">
+                    <div class="project-media">
+                        <img class="project-thumb" src="img/projetos/synaplearn.webp" alt="Página inicial do SynapLearn com o título Organize seus estudos com facilidade" width="800" height="400" loading="lazy" decoding="async">
+                    </div>
                     <div class="project-body">
                         <span class="project-type">TCC · SENAI 2025</span>
                         <h3>SynapLearn</h3>
@@ -166,8 +168,10 @@
                 </article>
 
                 <article class="project-card">
-                    <div class="project-thumb project-thumb--placeholder" aria-hidden="true">
-                        <span>&lt;MangaReader /&gt;</span>
+                    <div class="project-media" aria-hidden="true">
+                        <div class="project-thumb project-thumb--placeholder">
+                            <span>&lt;MangaReader /&gt;</span>
+                        </div>
                     </div>
                     <div class="project-body">
                         <span class="project-type">Pessoal</span>
@@ -183,7 +187,9 @@
                 </article>
 
                 <article class="project-card">
-                    <img class="project-thumb" src="img/projetos/delivery.webp" alt="Tela do Lanchonete Delivery com formulário de pedido e colunas Em execução e A caminho" width="800" height="400" loading="lazy" decoding="async">
+                    <div class="project-media">
+                        <img class="project-thumb" src="img/projetos/delivery.webp" alt="Tela do Lanchonete Delivery com formulário de pedido e colunas Em execução e A caminho" width="800" height="400" loading="lazy" decoding="async">
+                    </div>
                     <div class="project-body">
                         <span class="project-type">Avaliação prática · SENAI</span>
                         <h3>Lanchonete Delivery</h3>
@@ -275,27 +281,47 @@
 
                 <div class="about-block about-block--wide">
                     <h3>Stack</h3>
-                    <dl class="stack-list">
-                        <div><dt>Linguagens</dt><dd>C#, JavaScript, TypeScript</dd></div>
-                        <div><dt>Front-end</dt><dd>React, HTML, CSS</dd></div>
-                        <div><dt>Back-end</dt><dd>Node.js, Express, Prisma, APIs REST</dd></div>
-                        <div><dt>Bancos de dados</dt><dd>SQL Server, PostgreSQL, MySQL, MongoDB</dd></div>
-                        <div><dt>Ferramentas</dt><dd>Git, Docker, CI/CD</dd></div>
-                    </dl>
+                    <div class="stack-groups">
+                        <div class="stack-group">
+                            <h4>Linguagens</h4>
+                            <ul class="tag-list"><li class="tag">C#</li><li class="tag">JavaScript</li><li class="tag">TypeScript</li></ul>
+                        </div>
+                        <div class="stack-group">
+                            <h4>Front-end</h4>
+                            <ul class="tag-list"><li class="tag">React</li><li class="tag">HTML</li><li class="tag">CSS</li></ul>
+                        </div>
+                        <div class="stack-group">
+                            <h4>Back-end</h4>
+                            <ul class="tag-list"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Prisma</li><li class="tag">APIs REST</li></ul>
+                        </div>
+                        <div class="stack-group">
+                            <h4>Bancos de dados</h4>
+                            <ul class="tag-list"><li class="tag">SQL Server</li><li class="tag">PostgreSQL</li><li class="tag">MySQL</li><li class="tag">MongoDB</li></ul>
+                        </div>
+                        <div class="stack-group">
+                            <h4>Ferramentas</h4>
+                            <ul class="tag-list"><li class="tag">Git</li><li class="tag">Docker</li><li class="tag">CI/CD</li></ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section id="contact" aria-labelledby="contact-title">
-            <h2 id="contact-title">Contato</h2>
-            <p>Estou aberto a novas oportunidades como desenvolvedor full stack. O jeito mais rápido de falar comigo é por e-mail ou LinkedIn.</p>
-            <ul class="contact-links">
-                <li><a href="mailto:caninaguilherme33@gmail.com">E-mail</a></li>
-                <li><a href="https://www.linkedin.com/in/guilhermecanina/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
-                <li><a href="https://github.com/GuilhermeCanina" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
-                <li><a href="docs/curriculo-guilherme-canina.pdf" download>Currículo (PDF) <span aria-hidden="true">↓</span></a></li>
-                <li class="contact-secondary"><a href="https://www.instagram.com/gui7337_/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></li>
-            </ul>
+            <div class="contact-card">
+                <p class="contact-kicker">Contato</p>
+                <h2 id="contact-title">Vamos conversar?</h2>
+                <p>Estou aberto a novas oportunidades como desenvolvedor full stack. O jeito mais rápido de falar comigo é por e-mail ou LinkedIn.</p>
+                <div class="contact-actions">
+                    <a class="btn-scroll" href="mailto:caninaguilherme33@gmail.com">Enviar e-mail <span aria-hidden="true">→</span></a>
+                    <a class="btn-secondary" href="https://www.linkedin.com/in/guilhermecanina/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                </div>
+                <ul class="contact-links">
+                    <li><a href="https://github.com/GuilhermeCanina" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="docs/curriculo-guilherme-canina.pdf" download>Currículo PDF <span aria-hidden="true">↓</span></a></li>
+                    <li><a href="https://www.instagram.com/gui7337_/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></li>
+                </ul>
+            </div>
         </section>
     </main>
 

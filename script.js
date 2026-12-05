@@ -100,6 +100,18 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
 
   document.querySelectorAll('section:not(.intro-section)').forEach(function (section) {
     section.classList.add('reveal-on-scroll');
+    section.querySelectorAll('.case-study-card, .project-card, .experience-card, .about-block, .contact-card')
+      .forEach(function (item, index) {
+        item.classList.add('reveal-item');
+        item.style.setProperty('--i', index);
+        // Terminada a entrada, a classe sai e o cartão volta às próprias transições de hover.
+        item.addEventListener('transitionend', function onRevealEnd(event) {
+          if (event.target === item && event.propertyName === 'opacity') {
+            item.classList.remove('reveal-item');
+            item.removeEventListener('transitionend', onRevealEnd);
+          }
+        });
+      });
     revealObserver.observe(section);
   });
 }
