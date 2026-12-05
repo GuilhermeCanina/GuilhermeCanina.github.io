@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#121212"/>
-  <path d="M46 20a22 22 0 1 0 3 23h-9a13 13 0 1 1-2-18l6-6a22 22 0 0 0-6-4" fill="#bb86fc"/>
-  <path d="M33 29h17v8H33z" fill="#bb86fc"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- monitor CRT em pixel art, o mesmo da página inicial -->
+  <path d="M2 1h12v1h1v10H1V2h1z" fill="#16171a"/>
+  <path d="M2 2h12v9H2z" fill="#d9d4c7"/>
+  <path d="M3 3h10v6H3z" fill="#0f2226"/>
+  <path d="M4 4h5v1H4zM4 6h3v1H4z" fill="#96c3cd"/>
+  <path d="M10 4h1v1h-1z" fill="#d0393f"/>
+  <path d="M12 10h1v1h-1z" fill="#d0393f"/>
+  <path d="M6 12h4v1H6zM3 13h10v2H3z" fill="#16171a"/>
+  <path d="M4 13h8v1H4z" fill="#b4ab95"/>
 </svg>
