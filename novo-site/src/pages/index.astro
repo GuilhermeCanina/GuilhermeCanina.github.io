@@ -1,0 +1,223 @@
+---
+import Base from '../layouts/Base.astro';
+import Monitor from '../components/Monitor.astro';
+import { IconeCelular, IconeLivro } from '../components/Icones';
+import { chamada, contato, credenciais, formacao, pessoa, projetos, sobre, stack, trabalho } from '../conteudo';
+import '../styles/inicial.css';
+
+const site = 'https://guinino.dev.br/';
+const dados = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: pessoa.nome,
+  alternateName: 'Guinino',
+  url: site,
+  image: `${site}img/og-image.png`,
+  jobTitle: 'Desenvolvedor Full Stack',
+  address: { '@type': 'PostalAddress', addressLocality: 'Amparo', addressRegion: 'SP', addressCountry: 'BR' },
+  sameAs: [pessoa.github, pessoa.linkedin, pessoa.instagram],
+  knowsAbout: ['JavaScript', 'TypeScript', 'React', 'Node.js', 'Python', 'C#', 'APIs REST', 'SQL'],
+};
+
+const secoes = [
+  { id: 'projetos', rotulo: 'projetos' },
+  { id: 'trabalho', rotulo: 'trabalho' },
+  { id: 'credenciais', rotulo: 'credenciais' },
+  { id: 'sobre', rotulo: 'sobre' },
+  { id: 'contato', rotulo: 'contato' },
+];
+const numero = (id: string) => String(secoes.findIndex((s) => s.id === id) + 1).padStart(2, '0');
+
+const [destaque, ...demais] = projetos;
+---
+
+<Base titulo="Guilherme Canina | Desenvolvedor Full Stack · Amparo - SP" dados={dados} classe="quarto">
+  <header class="topo">
+    <a class="topo__marca" href="#inicio">{pessoa.apelido}</a>
+    <nav aria-label="Seções">
+      <ul>
+        {secoes.map((s) => <li><a href={`#${s.id}`}>{s.rotulo}</a></li>)}
+      </ul>
+    </nav>
+    <a class="topo__navi" href="/navi/">entrar no navi ▸</a>
+  </header>
+
+  <main>
+    <section class="capa" id="inicio" aria-labelledby="nome">
+      <div class="capa__texto">
+        <h1 id="nome">Guilherme<br />Canina</h1>
+        <p class="capa__cargo">{pessoa.cargo} · {pessoa.cidade}</p>
+        <p class="capa__chamada">{chamada}</p>
+        <div class="botoes">
+          <a class="btn btn--forte" href="#projetos">ver projetos ↓</a>
+          <a class="btn" href={pessoa.curriculo} target="_blank" rel="noopener noreferrer">currículo.pdf</a>
+          <a class="btn" href={pessoa.linkedin} target="_blank" rel="noopener noreferrer">linkedin ↗</a>
+          <a class="btn" href={pessoa.github} target="_blank" rel="noopener noreferrer">github ↗</a>
+        </div>
+      </div>
+      <div class="capa__monitor">
+        <Monitor />
+      </div>
+    </section>
+
+    <section class="secao" id="projetos" aria-labelledby="projetos-titulo">
+      <h2 id="projetos-titulo"><span>{numero('projetos')}</span>projetos</h2>
+
+      <article class="destaque">
+        <div class="destaque__arte" aria-hidden="true"><IconeCelular size={64} /></div>
+        <div class="destaque__texto">
+          <p class="rotulo">
+            {destaque.tipo}
+            {destaque.status && <span class="selo">{destaque.status}</span>}
+          </p>
+          <h3>{destaque.titulo}</h3>
+          <p>{destaque.descricao}</p>
+          <p class="tags">{destaque.tags.join(' · ')}</p>
+          {destaque.nota && <p class="nota">{destaque.nota}</p>}
+        </div>
+        {
+          destaque.minhaParte && (
+            <div class="destaque__parte">
+              <h4>minha parte</h4>
+              <ul>
+                {destaque.minhaParte.map((m) => (
+                  <li>{m}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </article>
+
+      <div class="cards">
+        {
+          demais.map((p) => (
+            <article class="card">
+              {p.imagem ? (
+                <img src={p.imagem.src} alt={p.imagem.alt} width="800" height="400" loading="lazy" decoding="async" />
+              ) : (
+                <div class="card__vazio" aria-hidden="true">
+                  <IconeLivro size={48} />
+                </div>
+              )}
+              <div class="card__corpo">
+                <p class="rotulo">{p.tipo}</p>
+                <h3>{p.titulo}</h3>
+                <p>{p.descricao}</p>
+                <p class="tags">{p.tags.join(' · ')}</p>
+                <div class="card__links">
+                  {p.links.map((l) => (
+                    <a href={l.href} target="_blank" rel="noopener noreferrer">
+                      {l.rotulo} ↗
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="secao" id="trabalho" aria-labelledby="trabalho-titulo">
+      <h2 id="trabalho-titulo"><span>{numero('trabalho')}</span>trabalho</h2>
+      <ol class="linha-do-tempo">
+        {
+          trabalho.map((t) => (
+            <li>
+              <p class="linha-do-tempo__data">{t.periodo}</p>
+              <div>
+                <h3>{t.cargo}</h3>
+                <p class="rotulo">{t.empresa}</p>
+                <ul>
+                  {t.pontos.map((ponto) => (
+                    <li>{ponto}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="secao" id="credenciais" aria-labelledby="credenciais-titulo">
+      <h2 id="credenciais-titulo"><span>{numero('credenciais')}</span>credenciais</h2>
+      <ul class="credenciais">
+        {
+          credenciais.map((c) => (
+            <li class="credencial">
+              <div class="credencial__emblema">
+                <img src={c.emblema} alt={`Emblema ${c.nome}`} width="84" height="84" loading="lazy" decoding="async" />
+              </div>
+              <div>
+                <p class="rotulo">
+                  {c.emissor} · {c.tipo}
+                </p>
+                <h3>{c.nome}</h3>
+                <p class="credencial__data">emitida em {c.data}</p>
+                {c.link && (
+                  <a class="link" href={c.link} target="_blank" rel="noopener noreferrer">
+                    ver credencial ↗
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
+      <h2 id="sobre-titulo"><span>{numero('sobre')}</span>sobre</h2>
+      <div class="sobre">
+        <div class="sobre__texto">
+          {sobre.map((p) => <p>{p}</p>)}
+        </div>
+        <aside class="sobre__lado">
+          <h3>formação</h3>
+          <ul class="lista">
+            {
+              formacao.map((f) => (
+                <li>
+                  <strong>{f.curso}</strong>
+                  <span>
+                    {f.onde} · {f.quando}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <h3>stack</h3>
+          <dl class="stack">
+            {
+              Object.entries(stack).map(([grupo, itens]) => (
+                <>
+                  <dt>{grupo}</dt>
+                  <dd>{itens.join(', ')}</dd>
+                </>
+              ))
+            }
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="secao contato" id="contato" aria-labelledby="contato-titulo">
+      <h2 id="contato-titulo"><span>{numero('contato')}</span>contato</h2>
+      <p class="contato__texto">{contato}</p>
+      <a class="contato__email" href={`mailto:${pessoa.email}`}>{pessoa.email}</a>
+      <div class="botoes">
+        <a class="btn btn--forte" href={`mailto:${pessoa.email}`}>enviar e-mail</a>
+        <a class="btn" href={pessoa.linkedin} target="_blank" rel="noopener noreferrer">linkedin ↗</a>
+        <a class="btn" href={pessoa.github} target="_blank" rel="noopener noreferrer">github ↗</a>
+        <a class="btn" href={pessoa.instagram} target="_blank" rel="noopener noreferrer">instagram ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© {new Date().getFullYear()} {pessoa.nome}</p>
+    <a href="/navi/">entrar no navi ▸</a>
+  </footer>
+</Base>

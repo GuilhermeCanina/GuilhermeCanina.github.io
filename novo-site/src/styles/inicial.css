@@ -1,0 +1,331 @@
+/* Página inicial: quarto escuro iluminado pelo monitor */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --fundo: #0d1015;
+  --fundo-2: #11151b;
+  --cartao: #151a21;
+  --linha: #262d37;
+  --osso: #e2ddd1;
+  --texto: #c3c8cf;
+  --fraco: #8e96a0;
+  --vermelho: #d0393f;
+  --mono: 'Courier New', Courier, monospace;
+  --largura: 1080px;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  background: var(--fundo);
+  color: var(--osso);
+  font-family: Verdana, Geneva, Tahoma, 'DejaVu Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+a { color: inherit; }
+
+::selection { background: var(--vermelho); color: #fff; }
+
+:focus-visible { outline: 1px dashed var(--vermelho); outline-offset: 4px; }
+
+/* ---------- Topo ---------- */
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 14px max(20px, calc((100vw - var(--largura)) / 2));
+  background: rgba(13, 16, 21, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linha);
+  font-size: 12px;
+}
+
+.topo__marca { font-weight: bold; font-size: 13px; text-decoration: none; }
+
+.topo nav { flex: 1; }
+.topo ul { list-style: none; display: flex; justify-content: flex-end; gap: 22px; }
+.topo nav a { color: var(--fraco); text-decoration: none; }
+.topo nav a:hover { color: var(--osso); }
+
+.topo__navi {
+  padding: 5px 12px;
+  border: 1px solid var(--vermelho);
+  color: var(--osso);
+  text-decoration: none;
+}
+
+.topo__navi:hover { background: var(--vermelho); color: #fff; }
+
+/* ---------- Botões ---------- */
+
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.btn {
+  padding: 9px 16px;
+  border: 1px solid var(--osso);
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn--forte { background: var(--osso); color: var(--fundo); }
+.btn:hover { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+
+.link { color: var(--osso); text-decoration: none; border-bottom: 1px solid var(--vermelho); }
+.link:hover { color: #fff; }
+
+/* ---------- Capa ---------- */
+
+.capa {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: 56px;
+  align-items: center;
+  max-width: var(--largura);
+  min-height: min(calc(100vh - 54px), 720px);
+  margin: 0 auto;
+  padding: 56px 20px 72px;
+}
+
+.capa h1 {
+  font-size: clamp(40px, 6.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.capa__cargo {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-weight: bold;
+  color: var(--vermelho);
+}
+
+.capa__chamada { margin: 18px 0 30px; max-width: 44ch; color: var(--texto); }
+
+/* ---------- Seções ---------- */
+
+.secao {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 64px 20px 72px;
+  border-top: 1px solid var(--linha);
+}
+
+.secao h2 {
+  margin-bottom: 26px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fraco);
+}
+
+.secao h2 span { margin-right: 10px; color: var(--vermelho); }
+
+.rotulo { font-size: 11px; color: var(--vermelho); }
+
+.selo {
+  margin-left: 8px;
+  padding: 1px 6px;
+  background: var(--vermelho);
+  color: #fff;
+}
+
+.tags { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--fraco); }
+.nota { margin-top: 10px; font-size: 12px; color: var(--fraco); font-style: italic; }
+
+/* projeto em destaque */
+.destaque {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 28px;
+  padding: 24px;
+  margin-bottom: 16px;
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+}
+
+.destaque__arte {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  background: #1b2129;
+  border: 1px solid var(--linha);
+}
+
+.destaque h3 { margin: 2px 0 8px; font-size: 20px; line-height: 1.25; }
+.destaque__texto > p:not(.rotulo):not(.tags):not(.nota) { color: var(--texto); }
+.destaque__parte { padding-left: 24px; border-left: 1px solid var(--linha); }
+.destaque__parte h4 { font-size: 12px; color: var(--fraco); font-weight: normal; margin-bottom: 8px; }
+.destaque__parte ul { padding-left: 16px; color: var(--texto); font-size: 13px; }
+.destaque__parte li + li { margin-top: 6px; }
+
+/* demais projetos */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  transition: border-color 0.15s;
+}
+
+.card:hover { border-color: #3a4350; }
+
+.card img,
+.card__vazio {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-bottom: 1px solid var(--linha);
+}
+
+.card__vazio { display: grid; place-items: center; background: #1b2129; }
+
+.card__corpo { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+.card h3 { margin: 2px 0 6px; font-size: 17px; }
+.card__corpo > p:not(.rotulo):not(.tags) { color: var(--texto); font-size: 13px; }
+
+.card__links { display: flex; gap: 16px; margin-top: auto; padding-top: 14px; font-size: 13px; }
+.card__links a { text-decoration: none; border-bottom: 1px solid var(--vermelho); }
+.card__links a:hover { color: #fff; }
+
+/* credenciais */
+.credenciais {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.credencial {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 18px;
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+}
+
+.credencial__emblema {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  background: var(--osso);
+  box-shadow: 0 0 24px rgba(150, 195, 205, 0.12);
+}
+
+.credencial__emblema img { width: 84px; height: 84px; object-fit: contain; }
+.credencial h3 { margin: 2px 0 2px; font-size: 15px; line-height: 1.35; }
+.credencial__data { margin-bottom: 8px; font-size: 12px; color: var(--fraco); }
+
+/* trabalho */
+.linha-do-tempo { list-style: none; }
+
+.linha-do-tempo > li {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 28px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.linha-do-tempo > li:first-child { padding-top: 0; }
+.linha-do-tempo__data { font-family: var(--mono); color: var(--fraco); }
+.linha-do-tempo h3 { font-size: 17px; line-height: 1.3; }
+.linha-do-tempo ul { margin-top: 8px; padding-left: 16px; color: var(--texto); font-size: 13px; }
+
+/* sobre */
+.sobre {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px;
+}
+
+.sobre__texto p { max-width: 62ch; color: var(--texto); }
+.sobre__texto p + p { margin-top: 14px; }
+
+.sobre__lado h3 { margin-bottom: 10px; font-size: 12px; font-weight: normal; color: var(--fraco); }
+.sobre__lado h3:not(:first-child) { margin-top: 28px; }
+
+.lista { list-style: none; display: grid; gap: 10px; }
+.lista strong { display: block; font-size: 13px; }
+.lista span { font-size: 12px; color: var(--fraco); }
+
+.stack {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  font-size: 13px;
+}
+
+.stack dt { font-family: var(--mono); color: var(--vermelho); }
+.stack dd { color: var(--texto); }
+
+/* contato */
+.contato__texto { max-width: 56ch; color: var(--texto); }
+
+.contato__email {
+  display: inline-block;
+  margin: 18px 0 26px;
+  font-size: clamp(18px, 3.4vw, 30px);
+  font-weight: bold;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  border-bottom: 2px solid var(--vermelho);
+  word-break: break-all;
+}
+
+.contato__email:hover { color: #fff; }
+
+/* rodapé */
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px max(20px, calc((100vw - var(--largura)) / 2));
+  border-top: 1px solid var(--linha);
+  font-size: 12px;
+  color: var(--fraco);
+}
+
+.rodape a { text-decoration: none; }
+.rodape a:hover { color: var(--osso); }
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 900px) {
+  .topo nav { display: none; }
+  .topo { justify-content: space-between; }
+  .capa { grid-template-columns: 1fr; gap: 36px; min-height: 0; padding-top: 40px; }
+  .capa__monitor { max-width: 400px; }
+  .destaque { grid-template-columns: 1fr; }
+  .destaque__arte { height: 90px; }
+  .destaque__parte { padding-left: 0; padding-top: 18px; border-left: 0; border-top: 1px solid var(--linha); }
+  .cards, .credenciais, .sobre { grid-template-columns: 1fr; }
+  .linha-do-tempo > li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media (max-width: 480px) {
+  .credencial { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
