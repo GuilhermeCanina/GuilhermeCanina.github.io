@@ -179,3 +179,9 @@ export const lixeira = {
   arquivo: 'portfolio-antigo.html',
   texto: ['a versão antiga deste site.', 'era roxa.'],
 };
+
+// Versão curta do sobre, pra página inicial (o texto completo continua no sobre.txt do navi).
+// São frases do próprio sobre, só que juntas.
+export const sobreCurto =
+  'Sou desenvolvedor de software em formação, com foco em desenvolvimento web Full Stack. Gosto de desenvolver projetos próprios porque é uma oportunidade de aplicar conceitos de programação, testar tecnologias e entender melhor cada etapa do desenvolvimento de software.';
+

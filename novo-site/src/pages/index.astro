@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Monitor from '../components/Monitor.astro';
 import { IconeCelular, IconeLivro } from '../components/Icones';
-import { chamada, contato, credenciais, formacao, pessoa, projetos, sobre, stack, trabalho } from '../conteudo';
+import { chamada, contato, credenciais, formacao, pessoa, projetos, sobreCurto, stack, trabalho } from '../conteudo';
 import '../styles/inicial.css';
 
 const site = 'https://guinino.dev.br/';
@@ -72,7 +72,7 @@ const [destaque, ...demais] = projetos;
           </p>
           <h3>{destaque.titulo}</h3>
           <p>{destaque.descricao}</p>
-          <p class="tags">{destaque.tags.join(' · ')}</p>
+          <ul class="chips" aria-label="Tecnologias">{destaque.tags.map((t) => <li>{t}</li>)}</ul>
           {destaque.nota && <p class="nota">{destaque.nota}</p>}
         </div>
         {
@@ -104,7 +104,7 @@ const [destaque, ...demais] = projetos;
                 <p class="rotulo">{p.tipo}</p>
                 <h3>{p.titulo}</h3>
                 <p>{p.descricao}</p>
-                <p class="tags">{p.tags.join(' · ')}</p>
+                <ul class="chips" aria-label="Tecnologias">{p.tags.map((t) => <li>{t}</li>)}</ul>
                 <div class="card__links">
                   {p.links.map((l) => (
                     <a href={l.href} target="_blank" rel="noopener noreferrer">
@@ -172,7 +172,8 @@ const [destaque, ...demais] = projetos;
       <h2 id="sobre-titulo"><span>{numero('sobre')}</span>sobre</h2>
       <div class="sobre">
         <div class="sobre__texto">
-          {sobre.map((p) => <p>{p}</p>)}
+          <p class="sobre__lead">{sobreCurto}</p>
+          <a class="link sobre__mais" href="/navi/">o texto completo está no sobre.txt do navi ▸</a>
         </div>
         <aside class="sobre__lado">
           <h3>formação</h3>
@@ -194,7 +195,9 @@ const [destaque, ...demais] = projetos;
               Object.entries(stack).map(([grupo, itens]) => (
                 <>
                   <dt>{grupo}</dt>
-                  <dd>{itens.join(', ')}</dd>
+                  <dd>
+                    <ul class="chips">{itens.map((i) => <li>{i}</li>)}</ul>
+                  </dd>
                 </>
               ))
             }

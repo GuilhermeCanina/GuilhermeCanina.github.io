@@ -141,7 +141,18 @@ a { color: inherit; }
   color: #fff;
 }
 
-.tags { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--fraco); }
+/* pílulas de tecnologia (projetos e stack) */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; list-style: none; }
+.chips li {
+  padding: 2px 8px;
+  border: 1px solid #2f3742;
+  background: #1b2129;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--texto);
+}
+
 .nota { margin-top: 10px; font-size: 12px; color: var(--fraco); font-style: italic; }
 
 /* projeto em destaque */
@@ -261,8 +272,15 @@ a { color: inherit; }
   gap: 48px;
 }
 
-.sobre__texto p { max-width: 62ch; color: var(--texto); }
-.sobre__texto p + p { margin-top: 14px; }
+.sobre__lead {
+  max-width: 40ch;
+  font-size: clamp(19px, 2.2vw, 24px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--osso);
+}
+
+.sobre__mais { display: inline-block; margin-top: 22px; font-size: 13px; }
 
 .sobre__lado h3 { margin-bottom: 10px; font-size: 12px; font-weight: normal; color: var(--fraco); }
 .sobre__lado h3:not(:first-child) { margin-top: 28px; }
@@ -271,15 +289,10 @@ a { color: inherit; }
 .lista strong { display: block; font-size: 13px; }
 .lista span { font-size: 12px; color: var(--fraco); }
 
-.stack {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 6px 14px;
-  font-size: 13px;
-}
-
-.stack dt { font-family: var(--mono); color: var(--vermelho-texto); }
-.stack dd { color: var(--texto); }
+.stack { display: grid; gap: 4px; font-size: 13px; }
+.stack dt { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--vermelho-texto); }
+.stack dt:first-child { margin-top: 0; }
+.stack .chips { margin-top: 4px; }
 
 /* contato */
 .contato__texto { max-width: 56ch; color: var(--texto); }
