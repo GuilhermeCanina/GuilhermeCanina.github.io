@@ -267,6 +267,8 @@ export default function Desktop() {
   const [desligado, setDesligado] = useState(false);
   const [hora, setHora] = useState('');
   const [dica, setDica] = useState(false);
+  const [celular, setCelular] = useState(false);
+  const [pronto, setPronto] = useState(false);
   const topo = useRef(10);
 
   const abrir = useCallback((alvo: string) => {
@@ -456,12 +458,13 @@ export default function Desktop() {
     if (salvo === 'fios' || salvo === 'lain' || salvo === 'liso') setPapel(salvo);
 
     if (window.matchMedia('(max-width: 720px)').matches) {
-      setEstado((e) => ({
-        ...e,
-        projetos: { ...e.projetos, aberta: false },
-        credenciais: { ...e.credenciais, aberta: false },
-      }));
-      setOrdem(['sobre']);
+      // no celular começa na área de trabalho: os ícones e o papel de parede aparecem,
+      // e cada janela abre em tela cheia quando a pessoa toca num ícone
+      setEstado((e) =>
+        Object.fromEntries(Object.entries(e).map(([id, s]) => [id, { ...s, aberta: false }])),
+      );
+      setOrdem([]);
+      setCelular(true);
     } else {
       setEstado((e) =>
         Object.fromEntries(
@@ -476,6 +479,7 @@ export default function Desktop() {
     }
 
     if (!localStorage.getItem('navi-dica')) setDica(true);
+    setPronto(true);
 
     const relogio = () =>
       setHora(new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }));
@@ -514,7 +518,7 @@ export default function Desktop() {
   ];
 
   return (
-    <div className={`desktop desktop--${papel}`} onPointerDown={() => setSelecionado(null)}>
+    <div className={`desktop desktop--${papel}${pronto ? ' desktop--pronto' : ''}`} onPointerDown={() => setSelecionado(null)}>
       {papel === 'fios' && <PapelDeParede />}
 
       <nav className="atalhos" aria-label="Área de trabalho">
@@ -536,7 +540,10 @@ export default function Desktop() {
           >
             ×
           </button>
-          <strong>psiu!</strong> clica nos ícones pra abrir as coisas. dá pra arrastar as janelas pela barra de cima.
+          <strong>psiu!</strong>{' '}
+          {celular
+            ? 'toca nos ícones pra abrir as coisas. o × no canto fecha a janela.'
+            : 'clica nos ícones pra abrir as coisas. dá pra arrastar as janelas pela barra de cima.'}
         </div>
       )}
 
