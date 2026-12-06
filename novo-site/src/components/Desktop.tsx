@@ -13,8 +13,14 @@ import {
   IconeNavi,
   IconePasta,
   IconePdf,
+  IconeTerminal,
   IconeTexto,
 } from './Icones';
+import Terminal from './Terminal';
+import Boot from './Boot';
+import ProtecaoDeTela from './ProtecaoDeTela';
+
+const OCIOSO_MS = 60_000; // tempo parado até a proteção de tela aparecer
 import {
   contato,
   credenciais,
@@ -269,7 +275,33 @@ export default function Desktop() {
   const [dica, setDica] = useState(false);
   const [celular, setCelular] = useState(false);
   const [pronto, setPronto] = useState(false);
+  const [boot, setBoot] = useState(false);
   const topo = useRef(10);
+
+  const fimDoBoot = useCallback(() => {
+    setBoot(false);
+    setProtecao(false);
+    localStorage.setItem('navi-boot', '1');
+  }, []);
+
+  const [protecao, setProtecao] = useState(false);
+  const sairDaProtecao = useCallback(() => setProtecao(false), []);
+
+  // proteção de tela: liga depois de um tempo sem mexer em nada
+  useEffect(() => {
+    let t = 0;
+    const reiniciar = () => {
+      clearTimeout(t);
+      t = window.setTimeout(() => setProtecao(true), OCIOSO_MS);
+    };
+    const eventos = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+    eventos.forEach((ev) => window.addEventListener(ev, reiniciar, { passive: true, capture: true }));
+    reiniciar();
+    return () => {
+      clearTimeout(t);
+      eventos.forEach((ev) => window.removeEventListener(ev, reiniciar, { capture: true }));
+    };
+  }, []);
 
   const abrir = useCallback((alvo: string) => {
     setMenu(false);
@@ -283,6 +315,8 @@ export default function Desktop() {
     const z = topo.current;
     setEstado((e) => ({ ...e, [alvo]: { ...e[alvo], aberta: true, min: false, z } }));
     setOrdem((o) => (o.includes(alvo) ? o : [...o, alvo]));
+    // janelas com campo de digitar (o terminal) já abrem com o cursor nele
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(`#janela-${alvo} [data-foco]`)?.focus());
   }, []);
 
   const acoes: AcoesAtalho = { sel: selecionado, onSel: setSelecionado, onAbrir: abrir };
@@ -296,6 +330,7 @@ export default function Desktop() {
     { chave: 'd-curriculo', rotulo: 'currículo.pdf', Icone: IconePdf, abre: `url:${pessoa.curriculo}` },
     { chave: 'd-contato', rotulo: 'contato', Icone: IconeEmail, abre: 'contato' },
     { chave: 'd-gostos', rotulo: 'gostos', Icone: IconePasta, abre: 'gostos' },
+    { chave: 'd-terminal', rotulo: 'terminal.exe', Icone: IconeTerminal, abre: 'terminal' },
     { chave: 'd-lixeira', rotulo: 'lixeira', Icone: IconeLixeira, abre: 'lixeira' },
   ];
 
@@ -374,6 +409,14 @@ export default function Desktop() {
           </button>
         </>
       ),
+    },
+    terminal: {
+      titulo: 'terminal.exe',
+      Icone: IconeTerminal,
+      largura: 560,
+      x: 330,
+      y: 90,
+      conteudo: <Terminal onAbrir={abrir} onSair={() => fechar('terminal')} />,
     },
     leiame: { titulo: 'leia-me.txt', Icone: IconeTexto, largura: 360, x: 360, y: 170, conteudo: <TextoSimples linhas={gostos.leiaMe} /> },
     lixo: { titulo: lixeira.arquivo, Icone: IconeTexto, largura: 340, x: 400, y: 240, conteudo: <TextoSimples linhas={lixeira.texto} /> },
@@ -479,6 +522,7 @@ export default function Desktop() {
     }
 
     if (!localStorage.getItem('navi-dica')) setDica(true);
+    if (!localStorage.getItem('navi-boot')) setBoot(true);
     setPronto(true);
 
     const relogio = () =>
@@ -514,6 +558,7 @@ export default function Desktop() {
     { rotulo: 'credenciais', Icone: IconeMedalha, abre: 'credenciais' },
     { rotulo: 'contato', Icone: IconeEmail, abre: 'contato' },
     { rotulo: 'gostos', Icone: IconePasta, abre: 'gostos' },
+    { rotulo: 'terminal', Icone: IconeTerminal, abre: 'terminal' },
     { rotulo: 'papel de parede', Icone: IconeConfig, abre: 'papel' },
   ];
 
@@ -650,11 +695,22 @@ export default function Desktop() {
       </footer>
 
       {desligado && (
-        <button type="button" className="desligado" onClick={() => setDesligado(false)} autoFocus>
+        <button
+          type="button"
+          className="desligado"
+          onClick={() => {
+            setDesligado(false);
+            setBoot(true); // religar passa pela BIOS de novo
+          }}
+          autoFocus
+        >
           <span>é seguro desligar o computador agora.</span>
           <small>(clique pra ligar de novo)</small>
         </button>
       )}
+
+      {boot && <Boot onFim={fimDoBoot} />}
+      {protecao && !boot && !desligado && <ProtecaoDeTela onSair={sairDaProtecao} />}
     </div>
   );
 }
