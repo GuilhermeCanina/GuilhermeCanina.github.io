@@ -133,6 +133,8 @@ a { color: inherit; }
 .rotulo { font-size: 11px; color: var(--vermelho-texto); }
 
 .selo {
+  display: inline-block;
+  white-space: nowrap;
   margin-left: 8px;
   padding: 1px 6px;
   background: var(--vermelho);
@@ -317,7 +319,11 @@ a { color: inherit; }
   .capa { grid-template-columns: 1fr; gap: 36px; min-height: 0; padding-top: 40px; }
   .capa__monitor { max-width: 400px; }
   .destaque { grid-template-columns: 1fr; }
-  .destaque__arte { height: 90px; }
+  .destaque__arte { height: 64px; }
+  .destaque__arte svg { width: 40px; height: 40px; }
+  /* projeto sem print: no celular a caixa vira uma faixa baixa em vez de meia tela vazia */
+  .card__vazio { aspect-ratio: auto; height: 64px; }
+  .card__vazio svg { width: 36px; height: 36px; }
   .destaque__parte { padding-left: 0; padding-top: 18px; border-left: 0; border-top: 1px solid var(--linha); }
   .cards, .credenciais, .sobre { grid-template-columns: 1fr; }
   .linha-do-tempo > li { grid-template-columns: 1fr; gap: 4px; }
