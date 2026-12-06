@@ -158,3 +158,14 @@ export const IconeNavi = (p: Props) => (
     <path d="M10 22h12l2 6H8z" fill={SHADE} stroke={INK} />
   </Svg>
 );
+
+export const IconeTerminal = (p: Props) => (
+  <Svg {...p}>
+    <path d="M3 5h26v22H3z" fill={INK} stroke={INK} />
+    <path d="M3 5h26v4H3z" fill={SHADE} stroke={INK} />
+    <rect x="25" y="6" width="2" height="2" fill={RED} />
+    <path d="M7 13h2v2H7zM9 15h2v2H9zM7 17h2v2H7z" fill={PAPER} />
+    <rect x="13" y="18" width="7" height="1" fill={PAPER} />
+    <rect x="21" y="17" width="2" height="2" fill={SCREEN} />
+  </Svg>
+);
