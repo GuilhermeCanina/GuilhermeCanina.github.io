@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { contato, credenciais, pessoa, projetos, sobre, stack, trabalho } from '../conteudo';
+import { contato, credenciais, pessoa, projetos, sistema, sobre, stack, trabalho } from '../conteudo';
 
 // terminal.exe: um prompt de comando de mentira, com o conteúdo do portfólio
 // e alguns comandos escondidos. Tudo roda no navegador, nada é executado de verdade.
@@ -155,7 +155,7 @@ function executar(bruto: string, { onAbrir, onSair }: Props): Linha[] | 'limpar'
             <Tabela
               linhas={[
                 ['usuário', `${pessoa.apelido}@navi`],
-                ['sistema', 'navi 1.4 (feito em Astro + React)'],
+                ['sistema', `${sistema.nome} (feito em Astro + React)`],
                 ['monitor', 'CRT-14, aquecendo'],
                 ['cpu', 'café com açúcar'],
                 ['projetos', String(projetos.length)],

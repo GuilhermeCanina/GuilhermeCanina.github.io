@@ -655,6 +655,69 @@ button { font: inherit; color: inherit; }
 
 .iniciar__sep { height: 0; margin: 4px 2px; border-top: 1px solid var(--sombra); border-bottom: 1px solid var(--luz); }
 
+/* ---------- Menu do botão direito ---------- */
+
+.menu-ctx {
+  position: fixed;
+  z-index: 9002;
+  min-width: 200px;
+  padding: 3px;
+  background: var(--osso);
+  border: 1px solid var(--tinta);
+  box-shadow: inset 1px 1px var(--luz), inset -1px -1px var(--sombra), 2px 2px 0 rgba(17, 17, 17, 0.55);
+}
+
+.menu-ctx:focus { outline: none; }
+
+.menu-ctx button,
+.menu-ctx a,
+.menu-ctx a:visited {
+  display: block;
+  width: 100%;
+  padding: 3px 20px 3px 22px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menu-ctx button:not(:disabled):hover,
+.menu-ctx button:focus-visible,
+.menu-ctx a:hover,
+.menu-ctx a:focus-visible {
+  background: var(--vermelho);
+  color: var(--luz);
+  outline: none;
+}
+
+/* item que não faz nada agora: cinza com relevo, como nos sistemas antigos */
+.menu-ctx button:disabled { color: var(--sombra); text-shadow: 1px 1px var(--luz); cursor: default; }
+
+.menu-ctx__sep { margin: 3px 2px; border-top: 1px solid var(--sombra); border-bottom: 1px solid var(--luz); }
+
+/* "atualizar": os ícones somem por um instante e voltam */
+.desktop--atualizando .atalhos { visibility: hidden; }
+
+/* ---------- Propriedades do sistema ---------- */
+
+.propriedades {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 18px;
+  padding: 16px 18px 18px;
+  line-height: 1.55;
+}
+
+.propriedades__logo { grid-row: span 2; padding-top: 2px; }
+.propriedades dl { margin: 0; }
+.propriedades dt { margin-top: 10px; color: var(--fraco); }
+.propriedades dt:first-child { margin-top: 0; }
+.propriedades dd { margin-left: 14px; }
+.propriedades .botao { justify-self: start; margin-top: 12px; }
+
 /* ---------- Desligado ---------- */
 
 .desligado {

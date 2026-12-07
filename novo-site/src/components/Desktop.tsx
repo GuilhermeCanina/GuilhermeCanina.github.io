@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentType, type MouseEvent, type ReactNode } from 'react';
 import Janela from './Janela';
 import PapelDeParede from './PapelDeParede';
 import {
@@ -19,6 +19,7 @@ import {
 import Terminal from './Terminal';
 import Boot from './Boot';
 import ProtecaoDeTela from './ProtecaoDeTela';
+import MenuDeContexto, { type ItemDoMenu } from './MenuDeContexto';
 
 const OCIOSO_MS = 60_000; // tempo parado até a proteção de tela aparecer
 import {
@@ -29,6 +30,7 @@ import {
   lixeira,
   pessoa,
   projetos,
+  sistema,
   sobre,
   stack,
   trabalho,
@@ -233,6 +235,29 @@ export const Contato = () => (
   </div>
 );
 
+export const Propriedades = () => (
+  <div className="propriedades">
+    <div className="propriedades__logo" aria-hidden="true">
+      <IconeNavi size={64} />
+    </div>
+    <dl>
+      <dt>sistema</dt>
+      <dd>{sistema.nome}</dd>
+      <dt>registrado para</dt>
+      <dd>{pessoa.nome}</dd>
+      <dt>feito com</dt>
+      {sistema.feitoCom.map((l) => (
+        <dd key={l}>{l}</dd>
+      ))}
+      <dt>hospedagem</dt>
+      <dd>{sistema.hospedagem}</dd>
+    </dl>
+    <a className="botao" href={sistema.codigo} target="_blank" rel="noopener noreferrer">
+      ver código-fonte ↗
+    </a>
+  </div>
+);
+
 // ---------- Ícones clicáveis ----------
 
 type AcoesAtalho = { sel: string | null; onSel: (chave: string) => void; onAbrir: (alvo: string) => void };
@@ -276,6 +301,8 @@ export default function Desktop() {
   const [celular, setCelular] = useState(false);
   const [pronto, setPronto] = useState(false);
   const [boot, setBoot] = useState(false);
+  const [ctx, setCtx] = useState<{ x: number; y: number } | null>(null);
+  const [atualizando, setAtualizando] = useState(false);
   const topo = useRef(10);
 
   const fimDoBoot = useCallback(() => {
@@ -417,6 +444,14 @@ export default function Desktop() {
       x: 330,
       y: 90,
       conteudo: <Terminal onAbrir={abrir} onSair={() => fechar('terminal')} />,
+    },
+    propriedades: {
+      titulo: 'propriedades do sistema',
+      Icone: IconeNavi,
+      largura: 380,
+      x: 380,
+      y: 110,
+      conteudo: <Propriedades />,
     },
     leiame: { titulo: 'leia-me.txt', Icone: IconeTexto, largura: 360, x: 360, y: 170, conteudo: <TextoSimples linhas={gostos.leiaMe} /> },
     lixo: { titulo: lixeira.arquivo, Icone: IconeTexto, largura: 340, x: 400, y: 240, conteudo: <TextoSimples linhas={lixeira.texto} /> },
@@ -562,8 +597,47 @@ export default function Desktop() {
     { rotulo: 'papel de parede', Icone: IconeConfig, abre: 'papel' },
   ];
 
+  // Botão direito: só no fundo da área de trabalho. Em cima de janela, ícone ou barra
+  // continua o menu do navegador (pra copiar texto, abrir link em outra aba...).
+  const fecharCtx = useCallback(() => setCtx(null), []);
+  const botaoDireito = (e: MouseEvent<HTMLDivElement>) => {
+    const alvo = e.target as Element;
+    const noFundo = alvo === e.currentTarget || alvo.closest('.papel-fios') || alvo.classList.contains('atalhos');
+    if (celular || !noFundo) return;
+    e.preventDefault();
+    setMenu(false);
+    setCtx({ x: e.clientX, y: e.clientY });
+  };
+
+  const itensCtx: ItemDoMenu[] = [
+    {
+      rotulo: 'atualizar',
+      acao: () => {
+        setAtualizando(true);
+        setTimeout(() => setAtualizando(false), 160);
+      },
+    },
+    {
+      rotulo: 'mostrar a área de trabalho',
+      desativado: visiveis.length === 0,
+      acao: () =>
+        setEstado((e) => Object.fromEntries(Object.entries(e).map(([id, s]) => [id, s.aberta ? { ...s, min: true } : s]))),
+    },
+    'sep',
+    { rotulo: 'abrir terminal aqui', acao: () => abrir('terminal') },
+    { rotulo: 'papel de parede...', acao: () => abrir('papel') },
+    { rotulo: 'proteção de tela', acao: () => setProtecao(true) },
+    'sep',
+    { rotulo: 'ver código-fonte ↗', href: sistema.codigo },
+    { rotulo: 'propriedades', acao: () => abrir('propriedades') },
+  ];
+
   return (
-    <div className={`desktop desktop--${papel}${pronto ? ' desktop--pronto' : ''}`} onPointerDown={() => setSelecionado(null)}>
+    <div
+      className={`desktop desktop--${papel}${pronto ? ' desktop--pronto' : ''}${atualizando ? ' desktop--atualizando' : ''}`}
+      onPointerDown={() => setSelecionado(null)}
+      onContextMenu={botaoDireito}
+    >
       {papel === 'fios' && <PapelDeParede />}
 
       <nav className="atalhos" aria-label="Área de trabalho">
@@ -659,6 +733,8 @@ export default function Desktop() {
           </ul>
         </div>
       )}
+
+      {ctx && <MenuDeContexto x={ctx.x} y={ctx.y} itens={itensCtx} onFechar={fecharCtx} />}
 
       <footer className="barra">
         <button

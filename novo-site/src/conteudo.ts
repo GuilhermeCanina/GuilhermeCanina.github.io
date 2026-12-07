@@ -202,3 +202,10 @@ export const lixeira = {
 export const sobreCurto =
   'Sou desenvolvedor de software em formação, com foco em desenvolvimento web Full Stack. Gosto de desenvolver projetos próprios porque é uma oportunidade de aplicar conceitos de programação, testar tecnologias e entender melhor cada etapa do desenvolvimento de software.';
 
+// Janela "propriedades" do navi (botão direito na área de trabalho) e o neofetch do terminal.
+export const sistema = {
+  nome: 'navi 1.4',
+  feitoCom: ['Astro, React e TypeScript', 'CSS escrito à mão, sem framework'],
+  hospedagem: 'GitHub Pages, publicado pelo GitHub Actions a cada push',
+  codigo: 'https://github.com/GuilhermeCanina/GuilhermeCanina.github.io',
+};
