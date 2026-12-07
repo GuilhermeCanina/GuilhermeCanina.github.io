@@ -59,7 +59,7 @@ export const credenciais: Credencial[] = [
 
 export const stack = {
   linguagens: ['C#', 'JavaScript', 'TypeScript', 'Python'],
-  'front-end': ['React', 'HTML', 'CSS'],
+  'front-end': ['React', 'Electron', 'HTML', 'CSS'],
   'back-end': ['Node.js', 'Express', 'Prisma', 'APIs REST'],
   bancos: ['SQL Server', 'PostgreSQL', 'MySQL', 'MongoDB'],
   ferramentas: ['Git', 'Docker', 'CI/CD'],
@@ -96,6 +96,23 @@ export const projetos: Projeto[] = [
     tags: ['C#', 'APIs REST', 'SQL', 'Mobile'],
     links: [],
     nota: 'Projeto privado de cliente: código, dados e detalhes internos não são públicos.',
+  },
+  {
+    slug: 'kageshelf',
+    arquivo: 'kageshelf.exe',
+    titulo: 'KageShelf',
+    tipo: 'Pessoal · código aberto',
+    descricao:
+      'App desktop que transforma uma pasta de episódios baixados numa biblioteca organizada para o Jellyfin. Mostra um plano para revisar antes de mexer em qualquer arquivo, copia com verificação SHA-256 sem alterar a origem e consegue desfazer a operação. Os dados dos animes vêm do AniList.',
+    tags: ['Electron', 'React', 'TypeScript', 'Vitest', 'GitHub Actions'],
+    imagem: {
+      src: '/img/projetos/kageshelf.webp',
+      alt: 'Tela do KageShelf com a prévia de uma biblioteca: 11 vídeos encontrados e a lista de episódios com o nome proposto para cada um',
+    },
+    links: [
+      { rotulo: 'baixar', href: 'https://github.com/GuilhermeCanina/kageshelf/releases/latest' },
+      { rotulo: 'código', href: 'https://github.com/GuilhermeCanina/kageshelf' },
+    ],
   },
   {
     slug: 'synaplearn',
