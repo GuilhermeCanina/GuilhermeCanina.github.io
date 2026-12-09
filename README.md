@@ -1,33 +1,61 @@
 # Portfólio — Guilherme Canina
 
-Site estático de portfólio publicado pelo GitHub Pages em [guinino.dev.br](https://guinino.dev.br).
+Meu portfólio, no ar em **[guinino.dev.br](https://guinino.dev.br)**. O mesmo conteúdo aparece de dois jeitos:
 
-## Arquivos
+- **Página inicial:** direta, pra ler rápido: projetos, experiência, credenciais e contato.
+- **[navi](https://guinino.dev.br/navi/):** o portfólio dentro de um sistema operacional antigo, com janelas que dá pra arrastar, terminal, menu iniciar, botão direito na área de trabalho e proteção de tela.
 
-- `index.html`: conteúdo, metadados de compartilhamento e dados estruturados (`Person`).
-- `style.css`: estilos, responsividade e tema alternativo.
-- `script.js`: navegação, revelação das seções ao rolar e easter eggs.
-- `404.html`: página de erro personalizada.
-- `docs/curriculo-guilherme-canina.pdf`: currículo em PDF.
-- `img/og-image.jpg`: imagem de compartilhamento (1200×630) usada por LinkedIn, WhatsApp etc.
-- `img/projetos/`: prints dos projetos.
-- `img/lain-*.webp` / `img/lain.gif`: arte da Lain (fundo do topo e easter egg do rodapé).
-- `robots.txt`, `sitemap.xml`, `CNAME`, `favicon.svg`.
+![Página inicial do portfólio, com o nome, um resumo e um monitor antigo desenhado](.github/readme/inicial.webp)
 
-## Seções
+![O navi: área de trabalho com ícones e as janelas sobre.txt, projetos e credenciais abertas](.github/readme/navi.webp)
 
-1. Início: nome, posicionamento (Full Stack · C# & React) e chamadas.
-2. Projetos: app de força de vendas (profissional, sem detalhes privados), SynapLearn, Manga Reader e Lanchonete Delivery.
-3. Experiência: Build Solution e FILO S/A.
-4. Sobre: resumo, formação, credenciais e stack.
-5. Contato.
+## Feito com
 
-## Easter eggs
+- [Astro](https://astro.build) para gerar as páginas estáticas
+- React só no navi, como uma ilha (`client:load`)
+- TypeScript
+- CSS escrito à mão, sem framework
+- GitHub Actions e GitHub Pages para publicar
 
-- Clicar no nome do cabeçalho troca o nome.
-- `Ctrl + M` alterna entre o tema escuro e o claro.
-- O botão do rodapé mostra a Lain. O GIF só é baixado quando o easter egg é acionado.
+A página inicial não carrega JavaScript nenhum; o React só é baixado quando alguém entra no navi. Na última medição do PageSpeed (dezembro de 2026), o site tirou 100 nas quatro categorias, no celular e no computador.
 
-## Publicação
+As visitas são contadas pelo [GoatCounter](https://www.goatcounter.com), que não usa cookies nem guarda dados pessoais.
 
-Não precisa de build. Basta enviar os arquivos para a branch publicada pelo GitHub Pages, mantendo `CNAME` e `img/`.
+## Como rodar
+
+Precisa do Node 24, o mesmo do deploy.
+
+```sh
+cd novo-site
+npm ci
+npm run dev
+```
+
+O site abre em `http://localhost:4321`. `npm run build` gera a versão final em `novo-site/dist/`.
+
+## Estrutura
+
+```text
+novo-site/
+├── src/
+│   ├── conteudo.ts          todo o texto do site: projetos, trabalho, stack, contato...
+│   ├── contador.ts          eventos do contador de visitas
+│   ├── pages/               index (página inicial), navi e 404
+│   ├── layouts/Base.astro   metatags, Open Graph e dados estruturados
+│   ├── components/
+│   │   ├── Monitor.astro        o monitor desenhado da página inicial
+│   │   ├── Desktop.tsx          área de trabalho do navi: ícones, janelas, barra e menus
+│   │   ├── Janela.tsx           janela que arrasta, minimiza e fecha
+│   │   ├── Terminal.tsx         terminal com help, ls, cat, abrir, neofetch e outros
+│   │   ├── MenuDeContexto.tsx   menu do botão direito
+│   │   └── Boot, ProtecaoDeTela, PapelDeParede, Icones
+│   └── styles/              inicial.css e navi.css
+├── public/                  imagens, currículo em PDF, CNAME, robots e sitemap
+└── scripts/gerar-og.mjs     gera a imagem de compartilhamento (npm run og)
+```
+
+Os textos ficam todos em `conteudo.ts`. As duas versões do site leem de lá, então mudar um projeto nesse arquivo muda nos dois lugares.
+
+## Deploy
+
+Cada push na `master` roda o [`deploy.yml`](.github/workflows/deploy.yml): instala as dependências, gera o site e publica no GitHub Pages.
