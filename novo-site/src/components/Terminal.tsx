@@ -24,9 +24,9 @@ const ABRIVEIS: Record<string, string> = {
   contato: 'contato',
   gostos: 'gostos',
   lixeira: 'lixeira',
-  curriculo: `url:${pessoa.curriculo}`,
-  'curriculo.pdf': `url:${pessoa.curriculo}`,
-  'currículo.pdf': `url:${pessoa.curriculo}`,
+  curriculo: 'curriculo',
+  'curriculo.pdf': 'curriculo',
+  'currículo.pdf': 'curriculo',
   ...Object.fromEntries(projetos.flatMap((p) => [[p.slug, `proj-${p.slug}`], [p.arquivo, `proj-${p.slug}`]])),
 };
 

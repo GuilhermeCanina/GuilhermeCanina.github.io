@@ -69,7 +69,7 @@ const atalhosSobre: { rotulo: string; Icone: Icone; abre: string }[] = [
   { rotulo: 'trabalho', Icone: IconeTexto, abre: 'trabalho' },
   { rotulo: 'credenciais', Icone: IconeMedalha, abre: 'credenciais' },
   { rotulo: 'contato', Icone: IconeEmail, abre: 'contato' },
-  { rotulo: 'currículo', Icone: IconePdf, abre: `url:${pessoa.curriculo}` },
+  { rotulo: 'currículo', Icone: IconePdf, abre: 'curriculo' },
 ];
 
 const Sobre = ({ onAbrir }: { onAbrir: (alvo: string) => void }) => (
@@ -340,12 +340,15 @@ export default function Desktop() {
 
   // origem: "clique" (ícone, menu, terminal), "barra" (só trazendo de volta uma janela que já
   // estava aberta, então não conta de novo) ou "link" (veio de um endereço tipo /navi/#kageshelf)
-  const abrir = useCallback((alvo: string, origem: 'clique' | 'barra' | 'link' = 'clique') => {
+  const abrir = useCallback((pedido: string, origem: 'clique' | 'barra' | 'link' = 'clique') => {
     setMenu(false);
     setDica(false);
     localStorage.setItem('navi-dica', '1');
-    if (origem === 'link') contarEvento(`navi: link direto ${alvo}`);
-    else if (origem === 'clique') contarEvento(`navi: ${alvo.startsWith('url:') ? alvo.split('/').pop() : alvo}`);
+    if (origem === 'link') contarEvento(`navi: link direto ${pedido}`);
+    else if (origem === 'clique') contarEvento(`navi: ${pedido.startsWith('url:') ? pedido.split('/').pop() : pedido}`);
+    // no celular o PDF dentro da página não funciona bem, então o currículo abre direto
+    const noCelular = window.matchMedia('(max-width: 720px)').matches;
+    const alvo = pedido === 'curriculo' && origem === 'clique' && noCelular ? `url:${pessoa.curriculo}` : pedido;
     if (alvo.startsWith('url:')) {
       window.open(alvo.slice(4), '_blank', 'noopener');
       return;
@@ -366,7 +369,7 @@ export default function Desktop() {
     { chave: 'd-projetos', rotulo: 'projetos', Icone: IconePasta, abre: 'projetos' },
     { chave: 'd-trabalho', rotulo: 'trabalho.txt', Icone: IconeTexto, abre: 'trabalho' },
     { chave: 'd-credenciais', rotulo: 'credenciais', Icone: IconeMedalha, abre: 'credenciais' },
-    { chave: 'd-curriculo', rotulo: 'currículo.pdf', Icone: IconePdf, abre: `url:${pessoa.curriculo}` },
+    { chave: 'd-curriculo', rotulo: 'currículo.pdf', Icone: IconePdf, abre: 'curriculo' },
     { chave: 'd-contato', rotulo: 'contato', Icone: IconeEmail, abre: 'contato' },
     { chave: 'd-gostos', rotulo: 'gostos', Icone: IconePasta, abre: 'gostos' },
     { chave: 'd-terminal', rotulo: 'terminal.exe', Icone: IconeTerminal, abre: 'terminal' },
@@ -389,7 +392,11 @@ export default function Desktop() {
   const atalhosLixeira: Atalho[] = [{ chave: 'l-antigo', rotulo: lixeira.arquivo, Icone: IconeTexto, abre: 'lixo' }];
 
   // Janelas: título, ícone, largura, posição inicial e conteúdo
-  const janelas: Record<string, { titulo: string; Icone: Icone; largura: number; x: number; y: number; conteudo: ReactNode; rodape?: ReactNode }> = {
+  // preguicosa: o conteúdo só é montado com a janela aberta (o PDF do currículo não baixa à toa)
+  const janelas: Record<
+    string,
+    { titulo: string; Icone: Icone; largura: number; x: number; y: number; conteudo: ReactNode; rodape?: ReactNode; preguicosa?: boolean }
+  > = {
     sobre: { titulo: 'sobre.txt', Icone: IconeTexto, largura: 470, x: 140, y: 34, conteudo: <Sobre onAbrir={abrir} /> },
     projetos: {
       titulo: 'projetos',
@@ -456,6 +463,48 @@ export default function Desktop() {
       x: 330,
       y: 90,
       conteudo: <Terminal onAbrir={abrir} onSair={() => fechar('terminal')} />,
+    },
+    curriculo: {
+      titulo: 'currículo.pdf',
+      Icone: IconePdf,
+      largura: 660,
+      x: 300,
+      y: 16,
+      preguicosa: true,
+      conteudo: celular ? (
+        // só chega aqui por link direto: tocando no ícone, o celular já abre o PDF fora do site
+        <div className="curriculo-celular">
+          <p>No celular, o PDF abre melhor fora daqui.</p>
+          <a className="botao botao--principal" href={pessoa.curriculo} target="_blank" rel="noopener noreferrer">
+            abrir o currículo
+          </a>
+        </div>
+      ) : (
+        // sem a barra e o painel de miniaturas do leitor de PDF: baixar e abrir ficam no rodapé da janela
+        <iframe
+          className="curriculo"
+          src={`${pessoa.curriculo}#toolbar=0&navpanes=0&view=FitH`}
+          title={`Currículo de ${pessoa.nome} (PDF)`}
+        />
+      ),
+      rodape: (
+        <>
+          <span>{pessoa.nome}</span>
+          <span className="curriculo__acoes">
+            <a
+              className="botao botao--mini"
+              href={pessoa.curriculo}
+              download
+              onClick={() => contarEvento('navi: currículo baixar')}
+            >
+              baixar
+            </a>
+            <a className="botao botao--mini" href={pessoa.curriculo} target="_blank" rel="noopener noreferrer">
+              abrir em outra aba ↗
+            </a>
+          </span>
+        </>
+      ),
     },
     propriedades: {
       titulo: 'propriedades do sistema',
@@ -734,7 +783,7 @@ export default function Desktop() {
             onMover={(x, y) => atualizar(id, { x, y })}
             rodape={j.rodape}
           >
-            {j.conteudo}
+            {(!j.preguicosa || s.aberta) && j.conteudo}
           </Janela>
         );
       })}

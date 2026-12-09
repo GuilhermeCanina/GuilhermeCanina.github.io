@@ -476,6 +476,21 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Visualizador e configurações ---------- */
 
+/* ---------- Currículo (PDF dentro da janela) ---------- */
+
+.curriculo {
+  display: block;
+  width: 100%;
+  height: min(860px, calc(100vh - var(--barra) - 120px));
+  border: 0;
+  background: #525659;
+}
+
+#janela-curriculo .janela__corpo { overflow: hidden; }
+.curriculo__acoes { display: flex; gap: 6px; }
+
+.curriculo-celular { display: grid; justify-items: start; gap: 14px; padding: 16px 14px; }
+
 .visualizador { background: var(--tinta); }
 .visualizador img { display: block; width: 100%; height: auto; }
 
