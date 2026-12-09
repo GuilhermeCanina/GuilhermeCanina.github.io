@@ -20,6 +20,7 @@ import Terminal from './Terminal';
 import Boot from './Boot';
 import ProtecaoDeTela from './ProtecaoDeTela';
 import MenuDeContexto, { type ItemDoMenu } from './MenuDeContexto';
+import { contarEvento } from '../contador';
 
 const OCIOSO_MS = 60_000; // tempo parado até a proteção de tela aparecer
 import {
@@ -164,7 +165,14 @@ export const DetalheProjeto = ({ p }: { p: Projeto }) => (
     {p.links.length > 0 && (
       <div className="proj__links">
         {p.links.map((l) => (
-          <a key={l.href} className="botao" href={l.href} target="_blank" rel="noopener noreferrer">
+          <a
+            key={l.href}
+            className="botao"
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => contarEvento(`navi: ${p.slug} ${l.rotulo}`)}
+          >
             {l.rotulo} ↗
           </a>
         ))}
@@ -330,10 +338,12 @@ export default function Desktop() {
     };
   }, []);
 
-  const abrir = useCallback((alvo: string) => {
+  // contar = false quando só está trazendo de volta uma janela que já estava aberta (pela barra)
+  const abrir = useCallback((alvo: string, contar = true) => {
     setMenu(false);
     setDica(false);
     localStorage.setItem('navi-dica', '1');
+    if (contar) contarEvento(`navi: ${alvo.startsWith('url:') ? alvo.split('/').pop() : alvo}`);
     if (alvo.startsWith('url:')) {
       window.open(alvo.slice(4), '_blank', 'noopener');
       return;
@@ -755,7 +765,7 @@ export default function Desktop() {
                 key={id}
                 type="button"
                 className={`barra__btn${ativa === id ? ' barra__btn--on' : ''}`}
-                onClick={() => (ativa === id ? atualizar(id, { min: true }) : abrir(id))}
+                onClick={() => (ativa === id ? atualizar(id, { min: true }) : abrir(id, false))}
               >
                 {(() => {
                   const I = janelas[id].Icone;

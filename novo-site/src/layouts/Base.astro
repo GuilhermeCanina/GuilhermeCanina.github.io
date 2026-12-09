@@ -8,6 +8,8 @@ type Props = {
 
 const { titulo, caminho = '/', classe, dados } = Astro.props;
 const site = 'https://guinino.dev.br';
+// contador de visitas (GoatCounter, sem cookies); só no site publicado, não no npm run dev
+const contador = 'https://guinino.goatcounter.com/count';
 const descricao =
   'Guilherme Canina, desenvolvedor full stack em Amparo - SP. Aplicações web e mobile com React, TypeScript, Node.js, C# e SQL, incluindo um app de força de vendas publicado na Google Play.';
 ---
@@ -35,6 +37,7 @@ const descricao =
     <meta name="twitter:image" content={`${site}/img/og-image.png`} />
     <meta name="twitter:card" content="summary_large_image" />
     {dados && <script type="application/ld+json" set:html={JSON.stringify(dados)} />}
+    {import.meta.env.PROD && <script is:inline async data-goatcounter={contador} src="https://gc.zgo.at/count.js"></script>}
   </head>
   <body class={classe}>
     <slot />

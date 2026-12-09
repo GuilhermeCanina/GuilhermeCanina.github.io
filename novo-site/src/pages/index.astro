@@ -50,9 +50,9 @@ const [destaque, ...demais] = projetos;
         <p class="capa__chamada">{chamada}</p>
         <div class="botoes">
           <a class="btn btn--forte" href="#projetos">ver projetos ↓</a>
-          <a class="btn" href={pessoa.curriculo} target="_blank" rel="noopener noreferrer">currículo.pdf</a>
-          <a class="btn" href={pessoa.linkedin} target="_blank" rel="noopener noreferrer">linkedin ↗</a>
-          <a class="btn" href={pessoa.github} target="_blank" rel="noopener noreferrer">github ↗</a>
+          <a class="btn" href={pessoa.curriculo} target="_blank" rel="noopener noreferrer" data-goatcounter-click="inicial: currículo">currículo.pdf</a>
+          <a class="btn" href={pessoa.linkedin} target="_blank" rel="noopener noreferrer" data-goatcounter-click="inicial: linkedin">linkedin ↗</a>
+          <a class="btn" href={pessoa.github} target="_blank" rel="noopener noreferrer" data-goatcounter-click="inicial: github">github ↗</a>
         </div>
       </div>
       <div class="capa__monitor">
@@ -107,7 +107,7 @@ const [destaque, ...demais] = projetos;
                 <ul class="chips" aria-label="Tecnologias">{p.tags.map((t) => <li>{t}</li>)}</ul>
                 <div class="card__links">
                   {p.links.map((l) => (
-                    <a href={l.href} target="_blank" rel="noopener noreferrer">
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" data-goatcounter-click={`inicial: ${p.slug} ${l.rotulo}`}>
                       {l.rotulo} ↗
                     </a>
                   ))}
@@ -211,9 +211,9 @@ const [destaque, ...demais] = projetos;
       <p class="contato__texto">{contato}</p>
       <a class="contato__email" href={`mailto:${pessoa.email}`}>{pessoa.email}</a>
       <div class="botoes">
-        <a class="btn btn--forte" href={`mailto:${pessoa.email}`}>enviar e-mail</a>
-        <a class="btn" href={pessoa.linkedin} target="_blank" rel="noopener noreferrer">linkedin ↗</a>
-        <a class="btn" href={pessoa.github} target="_blank" rel="noopener noreferrer">github ↗</a>
+        <a class="btn btn--forte" href={`mailto:${pessoa.email}`} data-goatcounter-click="inicial: e-mail">enviar e-mail</a>
+        <a class="btn" href={pessoa.linkedin} target="_blank" rel="noopener noreferrer" data-goatcounter-click="inicial: linkedin">linkedin ↗</a>
+        <a class="btn" href={pessoa.github} target="_blank" rel="noopener noreferrer" data-goatcounter-click="inicial: github">github ↗</a>
         <a class="btn" href={pessoa.instagram} target="_blank" rel="noopener noreferrer">instagram ↗</a>
       </div>
     </section>
