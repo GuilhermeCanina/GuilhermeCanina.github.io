@@ -338,12 +338,14 @@ export default function Desktop() {
     };
   }, []);
 
-  // contar = false quando só está trazendo de volta uma janela que já estava aberta (pela barra)
-  const abrir = useCallback((alvo: string, contar = true) => {
+  // origem: "clique" (ícone, menu, terminal), "barra" (só trazendo de volta uma janela que já
+  // estava aberta, então não conta de novo) ou "link" (veio de um endereço tipo /navi/#kageshelf)
+  const abrir = useCallback((alvo: string, origem: 'clique' | 'barra' | 'link' = 'clique') => {
     setMenu(false);
     setDica(false);
     localStorage.setItem('navi-dica', '1');
-    if (contar) contarEvento(`navi: ${alvo.startsWith('url:') ? alvo.split('/').pop() : alvo}`);
+    if (origem === 'link') contarEvento(`navi: link direto ${alvo}`);
+    else if (origem === 'clique') contarEvento(`navi: ${alvo.startsWith('url:') ? alvo.split('/').pop() : alvo}`);
     if (alvo.startsWith('url:')) {
       window.open(alvo.slice(4), '_blank', 'noopener');
       return;
@@ -540,10 +542,42 @@ export default function Desktop() {
     setOrdem((o) => o.filter((x) => x !== id));
   };
 
+  // Link direto pra cada janela: /navi/#kageshelf abre o projeto, /navi/#sobre o sobre.txt...
+  // Projetos usam só o slug no endereço, sem o "proj-" do id da janela.
+  const hashDe = (id: string) => (id.startsWith('proj-') ? id.slice(5) : id);
+  const janelaDoHash = (hash: string) => {
+    const nome = decodeURIComponent(hash.replace(/^#/, ''));
+    return ids.find((id) => hashDe(id) === nome) ?? null;
+  };
+
+  // o endereço acompanha a janela da frente, pronto pra copiar e mandar pra alguém.
+  // Na primeira renderização não mexe: quem chega em /navi/ continua vendo /navi/.
+  const primeiraVez = useRef(true);
+  useEffect(() => {
+    if (primeiraVez.current) {
+      primeiraVez.current = false;
+      return;
+    }
+    const novo = ativa ? `#${hashDe(ativa)}` : '';
+    if (location.hash !== novo) history.replaceState(null, '', `${location.pathname}${location.search}${novo}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ativa]);
+
+  useEffect(() => {
+    const aoMudar = () => {
+      const id = janelaDoHash(location.hash);
+      if (id) abrir(id, 'link');
+    };
+    window.addEventListener('hashchange', aoMudar);
+    return () => window.removeEventListener('hashchange', aoMudar);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [abrir]);
+
   // Ajustes que dependem da tela e do navegador
   useEffect(() => {
     const salvo = localStorage.getItem('navi-papel') as Papel | null;
     if (salvo === 'fios' || salvo === 'lain' || salvo === 'liso') setPapel(salvo);
+    const doLink = janelaDoHash(location.hash);
 
     if (window.matchMedia('(max-width: 720px)').matches) {
       // no celular começa na área de trabalho: os ícones e o papel de parede aparecem,
@@ -566,8 +600,10 @@ export default function Desktop() {
       );
     }
 
+    // quem chega por link direto vai direto pra janela, sem a tela de inicialização
+    if (doLink) abrir(doLink, 'link');
+    else if (!localStorage.getItem('navi-boot')) setBoot(true);
     if (!localStorage.getItem('navi-dica')) setDica(true);
-    if (!localStorage.getItem('navi-boot')) setBoot(true);
     setPronto(true);
 
     const relogio = () =>
@@ -765,7 +801,7 @@ export default function Desktop() {
                 key={id}
                 type="button"
                 className={`barra__btn${ativa === id ? ' barra__btn--on' : ''}`}
-                onClick={() => (ativa === id ? atualizar(id, { min: true }) : abrir(id, false))}
+                onClick={() => (ativa === id ? atualizar(id, { min: true }) : abrir(id, 'barra'))}
               >
                 {(() => {
                   const I = janelas[id].Icone;
